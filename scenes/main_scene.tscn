@@ -54,7 +54,6 @@ gameClockManager = NodePath("../GameClockManager")
 startGameButton = NodePath("../Scenery/StartGameButton")
 endGameManager = NodePath("../EndGameScreen")
 brickBackground = NodePath("../Scenery/BackgroundSpritesHolder/BricksTexture")
-minBreakSpanTime = 25.0
 
 [node name="BackgroundDisplayer" type="Node" parent="." node_paths=PackedStringArray("backgroundHolder", "backgroundTextsHolder", "elevatorButtonCallHolder", "callManager")]
 script = ExtResource("5_gubc5")

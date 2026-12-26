@@ -98,6 +98,7 @@ public class Elevator
     {
         m_broken = 1.0;
         ClearFloorRequests();
+        m_displayer.Break();
 
         m_position = Mathf.RoundToInt(m_position);
 
@@ -109,6 +110,7 @@ public class Elevator
             return;
 
         m_broken -= repairAmount;
+        m_displayer.UpdateFX(m_broken);
 
         if(IsBroken() == false)
         {

@@ -15,6 +15,7 @@ public partial class ElevatorDisplayer : Node2D
     [Export] private float signAnimationDuration = 1.0f;
     [Export] private AudioStream buttonSound;
     [Export] public CruiseSoundManager cruiseSoundManager;
+    [Export] private PackedScene brokenElevatorFXScene;
     private AudioStreamPlayer2D soundPlayer;
     private List<RichTextLabel> floorSigns = [];
     private List<float> animationTimers = [];
@@ -24,6 +25,9 @@ public partial class ElevatorDisplayer : Node2D
     public int soundScaleIndex = 0;
 
     public float horizontalRatio = 0.5f;
+
+    [Export] private int sparkMaxAmount = 3;
+    private List<BrokenElevatorSparksController> m_sparksControllers = [];
 
     public override void _Ready()
     {
@@ -49,6 +53,15 @@ public partial class ElevatorDisplayer : Node2D
             sign.PivotOffset = sign.Size * 0.5f;
 
             animationTimers.Add(-1.0f);
+        }
+
+        for(int i = 0; i < sparkMaxAmount; ++i)
+        {
+            var fx = brokenElevatorFXScene.Instantiate<BrokenElevatorSparksController>();
+            AddChild(fx);
+            m_sparksControllers.Add(fx);
+
+            fx.Stop();
         }
     }
 
@@ -141,5 +154,33 @@ public partial class ElevatorDisplayer : Node2D
 
         elevatorBackground.Color = brokenAmount > 0.0f ? brokenBackgroundColor : defaultBackgroundColor;
 
+    }
+
+    public void Break()
+    {
+        float elevatorHalfSize = 0.5f * sizeScreenRatio * DisplayUtils.screenSize.Y;
+        Vector2 elevatorPos = elevatorAnimation.Position;
+
+        for(int i = 0; i < m_sparksControllers.Count; ++i)
+        {
+            m_sparksControllers[i].QueueRandStart(i * 0.3f);
+            float xOffset = elevatorHalfSize * (GD.Randf() * 2.0f - 1.0f);
+            float yOffset = elevatorHalfSize * (GD.Randf() * 2.0f - 1.0f);
+            m_sparksControllers[i].Position = elevatorPos + new Vector2(xOffset, yOffset);
+            m_sparksControllers[i].Rotation = GD.Randf() * Mathf.Tau;
+        }
+    }
+
+    public void UpdateFX(double brokenAmount)
+    {
+        for(int i = 0; i < m_sparksControllers.Count; ++i)
+        {
+            double sparkThreshold = 0.5 * (m_sparksControllers.Count - i) / m_sparksControllers.Count;
+
+            if(brokenAmount > sparkThreshold)
+                return;
+
+            m_sparksControllers[i].Stop();
+        }
     }
 }

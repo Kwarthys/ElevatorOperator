@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dhjdx7hdvpyn5"]
+[gd_scene load_steps=11 format=3 uid="uid://dhjdx7hdvpyn5"]
 
 [ext_resource type="Script" uid="uid://mjkq6fmu5eud" path="res://scripts/Display/ElevatorDisplayer.cs" id="1_21owb"]
 [ext_resource type="AudioStream" uid="uid://dse886umcmk0q" path="res://sounds/TestWood_B.wav" id="2_01df7"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dpeykbfp4wx2b" path="res://scripts/Sound/CruiseSoundManager.cs" id="7_8tueb"]
 [ext_resource type="Texture2D" uid="uid://gb05orxhk5ga" path="res://sprites/elevator_3.png" id="7_65ule"]
 [ext_resource type="AudioStream" uid="uid://cljwodtjw5ee" path="res://sounds/ElevatorCruise.wav" id="8_qnje6"]
+[ext_resource type="PackedScene" uid="uid://bke2golban8oi" path="res://scenes/prefabs/broken_elevator_sparks.tscn" id="9_qu1q1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0u6rt"]
 animations = [{
@@ -42,6 +43,7 @@ sizeScreenRatio = 0.14
 signAnimationDuration = 0.75
 buttonSound = ExtResource("2_01df7")
 cruiseSoundManager = NodePath("CruiseSoundManager")
+brokenElevatorFXScene = ExtResource("9_qu1q1")
 
 [node name="Target" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.25882354)
